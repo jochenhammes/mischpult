@@ -80,7 +80,10 @@ module.exports = function (proxy, allowedHost) {
       },
       overlay: {
         errors: true,
-        warnings: false
+        warnings: false,
+        // "Script error." is what the browser reports for scripts it won't
+        // disclose (e.g. injected ones on iPad); there is nothing to act on
+        runtimeErrors: (error) => error.message !== 'Script error.'
       }
     },
     devMiddleware: {

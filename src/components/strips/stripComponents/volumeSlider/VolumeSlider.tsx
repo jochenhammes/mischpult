@@ -21,7 +21,7 @@ function ratioToDB(ratio: number) {
   return 20 * Math.log10(ratio);
 }
 
-function volumePosToVal(pos: number) {
+export function volumePosToVal(pos: number) {
   // translate 0-127 into into the dB from the legend
   let dB = 0;
   if (pos >= (0 / 16) * 128 && pos < (1 / 16) * 128) {
@@ -37,7 +37,7 @@ function volumePosToVal(pos: number) {
   return dBToRatio(dB);
 }
 
-function volumeValToPos(val: number) {
+export function volumeValToPos(val: number) {
   let pos = 0;
   const dB = ratioToDB(Number(val));
   if (dB < -200) return 0;

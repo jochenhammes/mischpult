@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Icons from '../../assets/icons/Icons';
 import SideNavExport from './CustomSideNavItems/SideNavExport';
 import SideNavImport from './CustomSideNavItems/SideNavImport';
@@ -29,9 +30,14 @@ const sideNavItems: TSideNavLinkItem[] = [
 export const SideNav = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
+  const { pathname } = useLocation();
+
   const toggleOpen = () => {
     setIsOpen(!isOpen);
   };
+
+  // The live view is for operators and has no navigation
+  if (pathname === '/live') return null;
 
   return (
     <div
