@@ -1,6 +1,6 @@
 # Live-Ansicht und Mock-Backend
 
-Stand: 19.12.2026, noch nicht committet.
+Stand: 19.12.2026
 
 Diese Änderungen ergänzen den Audio Mixer um eine Bedienoberfläche für den
 Live-Betrieb auf einem 11"-iPad und um ein simuliertes Backend, mit dem sich die
